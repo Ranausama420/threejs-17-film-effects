@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Before/after page for one step: /compare.html?step=3  (left: step off, right: step on; earlier steps stay on) -->
+<html><head><meta charset="utf-8"><title>Step compare</title>
+<style>body{color:#eee;background:#101014;margin:0;font:600 20px system-ui}.row{gap:10px;display:flex}.col{width:960px}.lab{height:36px;padding-left:10px;line-height:36px}iframe{border:0;width:960px;height:540px;display:block}.on{color:#ffd28a}</style></head>
+<body><div class="row">
+ <div class="col"><div class="lab" id="la"></div><iframe id="a"></iframe></div>
+ <div class="col"><div class="lab on" id="lb"></div><iframe id="b"></iframe></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), n = parseInt(q.get('step') || '1'), frame = q.get('frame') || '60';
+const all = Array.from({length: n}, (_, i) => i + 1), before = n === 17 ? [] : all.slice(0, -1), after = all;   // step 17: everything off / on
+const list = (a) => a.length ? a.join(',') : 'none';
+document.getElementById('a').src = `./?frame=${frame}&fx=${list(before)}`;
+document.getElementById('b').src = `./?frame=${frame}&fx=${list(after)}`;
+document.getElementById('la').textContent = n === 17 ? 'ALL 16 EFFECTS OFF' : `STEP ${n} OFF`;
+document.getElementById('lb').textContent = n === 17 ? 'ALL 16 EFFECTS ON' : `STEP ${n} ON`;
+</script></body></html>
